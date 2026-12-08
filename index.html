@@ -867,14 +867,22 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="css/redesign.css" />
 </head>
 <body>
 
 <div class="top-band"></div>
 
 <header>
-  <h1 id="page-title">Concertagenda</h1>
-  <p class="church-name">Met Hart en Stem — Veenendaal</p>
+  <div class="brand-lockup">
+    <p class="subtitle">Gemengd koor · Veenendaal</p>
+    <p class="brand-name">Met Hart en Stem</p>
+  </div>
+  <div class="header-page">
+    <h1 id="page-title">Concertagenda</h1>
+    <p class="header-intro">U bent van harte welkom bij onze uitvoeringen.</p>
+    <a class="header-agenda-link" href="?agenda=1">← Naar concertagenda</a>
+  </div>
 </header>
 
 <main>
@@ -883,67 +891,83 @@
   <!-- ══ LIVE SECTIE ══ -->
   <div id="live-section">
     <div class="concert-banner">
-      <span class="live-dot" id="live-dot"></span>
-      <h2 id="concert-title">Concert</h2>
+      <div class="concert-banner-copy">
+        <p class="broadcast-label" id="live-dot">Online uitzending</p>
+        <h2 id="concert-title">Concert</h2>
+      </div>
       <span class="time-badge" id="concert-time"></span>
     </div>
 
-    <div class="stream-wrapper">
-      <iframe id="stream-iframe"
-        src=""
-        allow="autoplay; encrypted-media; fullscreen"
-        title="Live uitzending">
-      </iframe>
-    </div>
+    <div class="live-layout">
+      <div class="live-main">
+        <div class="stream-wrapper">
+          <iframe id="stream-iframe"
+            allow="autoplay; encrypted-media; fullscreen"
+            allowfullscreen
+            title="Online uitzending">
+          </iframe>
+        </div>
 
-    <div id="stream-link-panel" class="stream-link-panel" style="display:none;">
-      <h3>Livestream openen</h3>
-      <p>Open de stream in een nieuw venster.</p>
-      <a id="stream-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Open livestream</a>
-    </div>
+        <div id="stream-link-panel" class="stream-link-panel" style="display:none;">
+          <h3>Livestream openen</h3>
+          <p>Open de stream in een nieuw venster.</p>
+          <a id="stream-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Open livestream</a>
+        </div>
 
-    <div class="action-cards">
-      <!-- Betaalverzoek -->
-      <div class="action-card" id="payment-card">
-        <span class="card-icon">💌</span>
-        <h3>Collecte</h3>
-        <p>Steun dit concert met een bijdrage</p>
+        <div id="stream-fallback-panel" class="stream-fallback" hidden>
+          <a id="stream-fallback" href="#" target="_blank" rel="noopener noreferrer">Problemen met afspelen? Open de uitzending in een nieuw venster ↗</a>
+        </div>
 
-        <div class="collecte-options">
-          <div class="collecte-option" id="collecte-doel-option">
-            <div class="collecte-qr" id="collecte-doel-qr"></div>
-            <p class="collecte-beneficiary" id="collecte-doel-beneficiary"></p>
-            <a id="collecte-doel-link" href="#" target="_blank" class="btn btn-gold">Geef voor goed doel</a>
+        <div class="action-cards">
+          <!-- Programmaboekje -->
+          <div class="action-card" id="program-card">
+            <h3>Programmaboekje</h3>
+            <p>Lees mee met het programma en de liedteksten.</p>
+            <button id="program-view-toggle" type="button" class="btn btn-brand" aria-controls="program-viewer" aria-expanded="false">Bekijk programma</button>
+            <a id="program-link" href="#" download target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Download programma (PDF)</a>
           </div>
 
-          <div class="collecte-option" id="collecte-onkosten-option">
-            <div class="collecte-qr" id="collecte-onkosten-qr"></div>
-            <p class="collecte-beneficiary">Bestrijding van de onkosten</p>
-            <a id="collecte-onkosten-link" href="#" target="_blank" class="btn btn-outline">Geef voor onkosten</a>
+          <!-- Betaalverzoek -->
+          <div class="action-card" id="payment-card">
+            <h3>Collecte</h3>
+            <p>Ook vanuit huis kunt u een bijdrage geven.</p>
+
+            <div class="collecte-options">
+              <div class="collecte-option" id="collecte-doel-option">
+                <p class="collecte-beneficiary" id="collecte-doel-beneficiary"></p>
+                <a id="collecte-doel-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Geef voor het goede doel</a>
+                <details class="collecte-qr-details">
+                  <summary>QR-code</summary>
+                  <div class="collecte-qr" id="collecte-doel-qr"></div>
+                </details>
+              </div>
+
+              <div class="collecte-option" id="collecte-onkosten-option">
+                <p class="collecte-beneficiary">Bestrijding van de onkosten</p>
+                <a id="collecte-onkosten-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Geef voor de onkosten</a>
+                <details class="collecte-qr-details">
+                  <summary>QR-code</summary>
+                  <div class="collecte-qr" id="collecte-onkosten-qr"></div>
+                </details>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </div><!-- /.live-main -->
 
-      <!-- Programmaboekje -->
-      <div class="action-card" id="program-card">
-        <span class="card-icon">📖</span>
-        <h3>Programmaboekje</h3>
-        <p>Download het digitale programma voor dit concert</p>
-        <button id="program-view-toggle" type="button" class="btn btn-gold">Bekijk programma</button>
-        <a id="program-link" href="#" target="_blank" class="btn btn-outline btn-small">Download programma</a>
-      </div>
-    </div>
-
-    <div id="program-viewer" class="program-viewer">
-      <div class="program-viewer-head">
-        <h3>Programmaboekje</h3>
-        <div class="program-viewer-actions">
-          <a id="program-open-new" href="#" target="_blank" rel="noopener noreferrer">Open in nieuw venster</a>
-          <a id="program-back-to-stream" href="#" style="display:none;">Terug naar livestream</a>
+      <div id="program-viewer" class="program-viewer" role="region" aria-labelledby="program-heading">
+        <div class="program-viewer-head">
+          <h3 id="program-heading" tabindex="-1">Programmaboekje</h3>
+          <div class="program-viewer-actions">
+            <button type="button" id="program-layout-toggle" class="btn btn-outline btn-small" aria-pressed="false">Vergroot programma</button>
+            <a id="program-open-new" href="#" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+            <a id="program-back-to-stream" href="#" style="display:none;">Naar uitzending</a>
+            <button type="button" id="program-close" class="btn btn-outline btn-small">Sluiten</button>
+          </div>
         </div>
+        <iframe id="program-iframe" title="Programmaboekje"></iframe>
       </div>
-      <iframe id="program-iframe" title="Programmaboekje"></iframe>
-    </div>
+    </div><!-- /.live-layout -->
   </div>
 
   <!-- ══ AGENDA SECTIE ══ -->
@@ -972,6 +996,7 @@
 /* We use a CDN-hosted version instead */
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/calendar.js"></script>
 
 <script>
   // ── Helpers ──────────────────────────────────────────────
@@ -979,111 +1004,22 @@
   const NL_MONTHS_FULL = ['januari','februari','maart','april','mei','juni',
                           'juli','augustus','september','oktober','november','december'];
 
-  function todayStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  }
-
-  function parseDateParts(dateStr) {
-    const [y,m,d] = dateStr.split('-').map(Number);
-    return { y, m, d };
-  }
-
-  function isFuture(dateStr) {
-    return dateStr >= todayStr();
-  }
-
   function getLiveDateOverride() {
     const params = new URLSearchParams(window.location.search);
     const value = (params.get('live') || '').trim();
     return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
   }
 
-  function pad2(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function escapeIcsText(text = '') {
-    return String(text)
-      .replace(/\\/g, '\\\\')
-      .replace(/;/g, '\\;')
-      .replace(/,/g, '\\,')
-      .replace(/\n/g, '\\n');
-  }
-
-  function parseTime(timeStr = '') {
-    const [h, m] = String(timeStr).split(':').map(Number);
-    return {
-      hours: Number.isFinite(h) ? h : 19,
-      minutes: Number.isFinite(m) ? m : 30
-    };
-  }
-
-  function getConcertStartDateTime(concert) {
-    if (!concert || !concert.date) return null;
-    const { y, m, d } = parseDateParts(concert.date);
-    const { hours, minutes } = parseTime(concert.tijd);
-    const start = new Date(y, m - 1, d, hours, minutes, 0, 0);
-    return Number.isNaN(start.getTime()) ? null : start;
-  }
-
-  function isConcertInLiveWindow(concert, now = new Date()) {
-    const start = getConcertStartDateTime(concert);
-    if (!start) return false;
-
-    const windowStart = new Date(start.getTime() - 60 * 60 * 1000);
-    const windowEnd = new Date(start.getTime() + 3 * 60 * 60 * 1000);
-    return now >= windowStart && now <= windowEnd;
-  }
-
   function getCurrentLiveConcert(concerts, now = new Date()) {
     return (concerts || [])
-      .filter(c => isConcertInLiveWindow(c, now))
-      .sort((a, b) => {
-        const aStart = getConcertStartDateTime(a);
-        const bStart = getConcertStartDateTime(b);
-        return (aStart ? aStart.getTime() : 0) - (bStart ? bStart.getTime() : 0);
-      })[0] || null;
+      .filter(c => resolveStreamUrl(c) && isConcertInLiveWindow(c, now))
+      .sort((a, b) => getConcertStartDateTime(a) - getConcertStartDateTime(b))[0] || null;
   }
 
-  function buildCalendarLinks(concert) {
-    const { y, m, d } = parseDateParts(concert.date);
-    const { hours, minutes } = parseTime(concert.tijd);
-
-    const start = new Date(y, m - 1, d, hours, minutes, 0);
-    const end = new Date(start.getTime() + 90 * 60 * 1000);
-
-    const fmt = (dt) => `${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`;
-    const uid = `${concert.date}-${escapeIcsText(concert.title).replace(/[^a-zA-Z0-9]/g, '')}@methartenstem-veenendaal.nl`;
-    const stamp = `${todayStr().replace(/-/g, '')}T000000`;
-    const location = concert.locatie || 'Veenendaal';
-    const details = 'Concert van Met Hart en Stem Veenendaal';
-
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Met Hart en Stem//Concert Agenda//NL',
-      'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      `UID:${uid}`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART:${fmt(start)}`,
-      `DTEND:${fmt(end)}`,
-      `SUMMARY:${escapeIcsText(concert.title)}`,
-      `LOCATION:${escapeIcsText(location)}`,
-      `DESCRIPTION:${escapeIcsText(details)}`,
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const safeTitle = String(concert.title || 'concert').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const dateRange = `${fmt(start)}/${fmt(end)}`;
-    const googleHref = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(concert.title)}&dates=${encodeURIComponent(dateRange)}&location=${encodeURIComponent(location)}&details=${encodeURIComponent(details)}`;
-    return {
-      icsHref: `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`,
-      fileName: `${concert.date}-${safeTitle || 'concert'}.ics`,
-      googleHref
-    };
+  function escapeHtml(value = '') {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
   }
 
   // Build e-mail link at runtime to reduce simple HTML scraping.
@@ -1100,25 +1036,9 @@
   }
 
   function setPageMode(isLive) {
-    const body = document.body;
-    const pageHeader = document.querySelector('header');
-    const subtitle = document.getElementById('page-subtitle');
-    const title = document.getElementById('page-title');
-
-    if (isLive) {
-      document.title = 'Live — Met Hart en Stem, Veenendaal';
-      if (body) body.classList.add('live-mode');
-      if (pageHeader) pageHeader.style.display = 'none';
-      if (subtitle) subtitle.textContent = 'Live uitzending';
-      if (title) title.textContent = 'Live';
-      return;
-    }
-
-    document.title = 'Concertagenda — Met Hart en Stem, Veenendaal';
-    if (body) body.classList.remove('live-mode');
-    if (pageHeader) pageHeader.style.display = 'block';
-    if (subtitle) subtitle.textContent = 'Geplande concerten';
-    if (title) title.textContent = 'Concertagenda';
+    document.body.classList.toggle('live-mode', isLive);
+    document.title = `${isLive ? 'Online uitzending' : 'Concertagenda'} — Met Hart en Stem, Veenendaal`;
+    document.getElementById('page-title').textContent = isLive ? 'Online uitzending' : 'Concertagenda';
   }
 
   // ── Load concerts.json ────────────────────────────────────
@@ -1173,24 +1093,49 @@
       });
     } catch (e) {
       holder.style.display = 'none';
+      const disclosure = holder.closest('details');
+      if (disclosure) disclosure.hidden = true;
     }
+  }
+
+  function setProgramFocus(focused) {
+    document.body.classList.toggle('program-focus', focused);
+    const control = document.getElementById('program-layout-toggle');
+    control.textContent = focused ? 'Gelijke kijkweergave' : 'Vergroot programma';
+    control.setAttribute('aria-pressed', String(focused));
   }
 
   function setProgramViewerVisible(visible) {
     const viewer = document.getElementById('program-viewer');
     const toggle = document.getElementById('program-view-toggle');
-    if (!viewer || !toggle) return;
+    const frame = document.getElementById('program-iframe');
+    if (!viewer || !toggle || !frame) return;
+    if (visible && !frame.dataset.src) return;
 
+    if (visible && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
     viewer.style.display = visible ? 'block' : 'none';
-    toggle.textContent = 'Bekijk programma';
+    document.body.classList.toggle('program-open', visible);
+    toggle.textContent = visible ? 'Sluit programma' : 'Bekijk programma';
+    toggle.setAttribute('aria-expanded', String(visible));
+    if (!visible) setProgramFocus(false);
+  }
+
+  function closeProgramViewer() {
+    setProgramViewerVisible(false);
+    document.getElementById('program-view-toggle').focus();
   }
 
   function toggleProgramViewer() {
     const viewer = document.getElementById('program-viewer');
-    if (!viewer) return;
-
+    if (document.body.classList.contains('program-open')) {
+      closeProgramViewer();
+      return;
+    }
     setProgramViewerVisible(true);
-    viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('program-heading').focus({ preventScroll: true });
+    if (!window.matchMedia('(min-width: 1100px)').matches) {
+      viewer.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
   }
 
   function scrollToLiveStream(event) {
@@ -1208,7 +1153,7 @@
   function showLive(concert) {
     document.getElementById('live-section').style.display = 'block';
     document.getElementById('concert-title').textContent = concert.title;
-    document.getElementById('concert-time').textContent = concert.tijd || '';
+    document.getElementById('concert-time').textContent = `${formatConcertDate(concert.date)}${parseTime(concert.tijd) ? ' · ' + concert.tijd.replace(':', '.') + ' uur' : ''}`;
 
     const streamUrl = resolveStreamUrl(concert);
     const useExternalStream = prefersExternalStream(concert);
@@ -1217,12 +1162,17 @@
     const streamIframe = document.getElementById('stream-iframe');
     const streamLinkPanel = document.getElementById('stream-link-panel');
     const streamLink = document.getElementById('stream-link');
+    const fallbackPanel = document.getElementById('stream-fallback-panel');
+    const fallbackLink = document.getElementById('stream-fallback');
+
+    liveDot.textContent = streamUrl ? 'Online uitzending' : 'Concertinformatie';
+    fallbackPanel.hidden = !streamUrl || useExternalStream;
+    if (streamUrl) fallbackLink.href = streamUrl;
 
     if (streamUrl) {
-      if (liveDot) liveDot.style.display = 'inline-block';
       if (useExternalStream) {
         if (streamWrapper) streamWrapper.style.display = 'none';
-        if (streamIframe) streamIframe.src = '';
+        if (streamIframe) streamIframe.removeAttribute('src');
         if (streamLink) streamLink.href = streamUrl;
         if (streamLinkPanel) streamLinkPanel.style.display = 'block';
       } else {
@@ -1231,9 +1181,8 @@
         if (streamLinkPanel) streamLinkPanel.style.display = 'none';
       }
     } else {
-      if (liveDot) liveDot.style.display = 'none';
       if (streamWrapper) streamWrapper.style.display = 'none';
-      if (streamIframe) streamIframe.src = '';
+      if (streamIframe) streamIframe.removeAttribute('src');
       if (streamLinkPanel) streamLinkPanel.style.display = 'none';
       if (streamLink) streamLink.href = '#';
     }
@@ -1252,7 +1201,9 @@
     const tenBateVan = concert.collecte_goed_doel_ten_bate_van || '';
 
     if (goedDoelUrl) {
-      doelOption.style.display = 'flex';
+      doelOption.style.display = 'grid';
+      doelOption.querySelector('details').hidden = false;
+      doelOption.querySelector('details').open = window.matchMedia('(min-width: 761px)').matches;
       doelLink.href = goedDoelUrl;
       doelBeneficiary.textContent = tenBateVan ? `Ten bate van: ${tenBateVan}` : 'Specifiek goed doel';
       document.getElementById('collecte-doel-qr').style.display = 'flex';
@@ -1262,7 +1213,9 @@
     }
 
     if (onkostenUrl) {
-      onkostenOption.style.display = 'flex';
+      onkostenOption.style.display = 'grid';
+      onkostenOption.querySelector('details').hidden = false;
+      onkostenOption.querySelector('details').open = window.matchMedia('(min-width: 761px)').matches;
       onkostenLink.href = onkostenUrl;
       document.getElementById('collecte-onkosten-qr').style.display = 'flex';
       renderCollecteQr('collecte-onkosten-qr', onkostenUrl);
@@ -1287,14 +1240,20 @@
       document.getElementById('program-link').href = concert.programmaboekje_pdf;
       if (programOpenNew) programOpenNew.href = `${concert.programmaboekje_pdf}#toolbar=0&view=FitV&page=2`;
       if (programBackToStream) programBackToStream.style.display = streamUrl ? 'inline' : 'none';
-      if (programFrame) programFrame.src = `${concert.programmaboekje_pdf}#toolbar=0&view=FitH&page=2`;
+      if (programFrame) {
+        programFrame.removeAttribute('src');
+        programFrame.dataset.src = `${concert.programmaboekje_pdf}#toolbar=0&view=FitH&page=2`;
+      }
       if (programCard) programCard.style.display = 'flex';
       if (programToggle) programToggle.style.display = 'inline-block';
       setProgramViewerVisible(false);
     } else {
       if (programCard) programCard.style.display = 'none';
       if (programBackToStream) programBackToStream.style.display = 'none';
-      if (programFrame) programFrame.src = '';
+      if (programFrame) {
+        programFrame.removeAttribute('src');
+        delete programFrame.dataset.src;
+      }
       setProgramViewerVisible(false);
     }
 
@@ -1350,8 +1309,8 @@
               return `
                 <li class="agenda-compact-item">
                   <span class="agenda-compact-date">${String(d).padStart(2,'0')} ${NL_MONTHS_FULL[m-1]} ${y}</span>
-                  <span class="agenda-compact-title">${c.title}</span>
-                  <span class="agenda-compact-location">${location}</span>
+                  <span class="agenda-compact-title">${escapeHtml(c.title)}</span>
+                  <span class="agenda-compact-location">${escapeHtml(location)}</span>
                 </li>`;
             }).join('')}
           </ul>
@@ -1359,31 +1318,48 @@
       return;
     }
 
-    list.innerHTML = upcoming.map(c => {
-      const {y,m,d} = parseDateParts(c.date);
+    list.innerHTML = upcoming.map((c, index) => {
+      const { y, m, d } = parseDateParts(c.date);
       const calendarLinks = buildCalendarLinks(c);
-      const googleBtn = `<a href="${calendarLinks.googleHref}" target="_blank" rel="noopener noreferrer" class="btn btn-google btn-small" aria-label="Open in Google Calendar">📅 Toevoegen aan Google Agenda</a>`;
-      const icsBtn = `<a href="${calendarLinks.icsHref}" download="${calendarLinks.fileName}" class="btn btn-outline btn-small">📅 Toevoegen aan Agenda</a>`;
+      const featured = index === 0;
       const flyerDateStr = `${String(d).padStart(2,'0')} ${NL_MONTHS_FULL[m-1]} ${y}`;
+      const title = escapeHtml(c.title);
+      const time = parseTime(c.tijd) ? `${escapeHtml(c.tijd).replace(':', '.')} uur` : 'Aanvangstijd volgt';
+      const hasStream = !!resolveStreamUrl(c);
+      const streamInfo = hasStream ? (isConcertInLiveWindow(c)
+        ? `<a class="stream-notice stream-available" href="?live=${encodeURIComponent(c.date)}">Open online uitzending →</a>`
+        : '<p class="stream-notice">Ook online te volgen</p>') : '';
       const flyerThumb = c.flyer
-        ? `<button type="button" class="agenda-flyer-thumb" data-flyer="${c.flyer}" data-flyer-title="${c.title.replace(/"/g, '&quot;')}" data-flyer-date="${flyerDateStr}" data-flyer-time="${(c.tijd || '').replace(/"/g, '&quot;')}" data-flyer-location="${(c.locatie || '').replace(/"/g, '&quot;')}" style="background-image:url('${c.flyer}')" aria-label="Bekijk flyer voor ${c.title.replace(/"/g, '&quot;')}"></button>`
+        ? `<button type="button" class="agenda-flyer-thumb" data-flyer="${escapeHtml(c.flyer)}" data-flyer-title="${title}" data-flyer-date="${flyerDateStr}" data-flyer-time="${escapeHtml(c.tijd)}" data-flyer-location="${escapeHtml(c.locatie)}" aria-label="Bekijk flyer voor ${title}"><img src="${escapeHtml(c.flyer)}" alt="" loading="${featured ? 'eager' : 'lazy'}"><span>Bekijk flyer</span></button>`
         : '';
       return `
-        <div class="agenda-item${c.flyer ? ' has-flyer' : ''}">
-          <div class="agenda-date">
+        ${index === 1 ? '<h2 class="other-concerts-heading">Overige uitvoeringen</h2>' : ''}
+        <article class="agenda-item${featured ? ' featured-concert' : ''}${c.flyer ? ' has-flyer' : ''}">
+          <div class="agenda-date" aria-label="${escapeHtml(formatConcertDate(c.date))}">
             <div class="day-num">${String(d).padStart(2,'0')}</div>
             <div class="month-name">${NL_MONTHS[m-1]} ${y}</div>
           </div>
           <div class="agenda-info">
-            <h3>${c.title}</h3>
+            ${featured ? '<p class="featured-label">Eerstvolgende uitvoering</p>' : ''}
+            <h3>${title}</h3>
             <div class="meta">
-              ${c.tijd ? `<span>🕐 ${c.tijd}</span>` : ''}
-              ${c.locatie ? `<span>📍 ${c.locatie}</span>` : ''}
+              <span>${time}</span>
+              ${c.locatie ? `<span>${escapeHtml(c.locatie)}</span>` : ''}
             </div>
+            ${streamInfo}
           </div>
           ${flyerThumb}
-          <div class="agenda-links">${googleBtn}${icsBtn}</div>
-        </div>`;
+          <div class="agenda-links">
+            <details class="calendar-menu">
+              <summary class="btn btn-outline">In mijn agenda</summary>
+              <div class="calendar-options">
+                <a class="btn btn-google" href="${escapeHtml(calendarLinks.googleHref)}" target="_blank" rel="noopener noreferrer">Google Agenda</a>
+                <a class="btn btn-outline" href="${escapeHtml(calendarLinks.icsHref)}" download="${escapeHtml(calendarLinks.fileName)}">Agenda-item (.ics)</a>
+                <p>Voor Outlook, Apple Agenda en andere agenda’s.</p>
+              </div>
+            </details>
+          </div>
+        </article>`;
     }).join('');
   }
 
@@ -1394,6 +1370,10 @@
     const programBackToStream = document.getElementById('program-back-to-stream');
     if (programToggle) programToggle.addEventListener('click', toggleProgramViewer);
     if (programBackToStream) programBackToStream.addEventListener('click', scrollToLiveStream);
+    document.getElementById('program-close').addEventListener('click', closeProgramViewer);
+    document.getElementById('program-layout-toggle').addEventListener('click', () => {
+      setProgramFocus(!document.body.classList.contains('program-focus'));
+    });
 
     // Flyer modal
     const flyerModal = document.getElementById('flyer-modal');
@@ -1491,26 +1471,43 @@
     const concerts = await loadConcerts();
     document.getElementById('loading').style.display = 'none';
 
+    const forceAgenda = new URLSearchParams(window.location.search).get('agenda') === '1';
     const forcedLiveDate = getLiveDateOverride();
     const forcedConcert = forcedLiveDate ? concerts.find(c => c.date === forcedLiveDate) : null;
 
-    if (forcedConcert) {
+    function enterLive(concert) {
       setPageMode(true);
-      showLive(forcedConcert);
-      showAgenda(concerts, { minDate: forcedLiveDate, showEmptyState: false, compact: true });
+      showLive(concert);
+      showAgenda(concerts, { minDate: concert.date, showEmptyState: false, compact: true });
+    }
+
+    if (!forceAgenda && forcedConcert) {
+      enterLive(forcedConcert);
       return;
     }
 
-    const currentLiveConcert = getCurrentLiveConcert(concerts);
-
-    if (currentLiveConcert) {
-      setPageMode(true);
-      showLive(currentLiveConcert);
-      showAgenda(concerts, { minDate: currentLiveConcert.date, showEmptyState: false, compact: true });
-    } else {
-      setPageMode(false);
-      showAgenda(concerts);
+    function tryEnterLive() {
+      const current = getCurrentLiveConcert(concerts);
+      if (!current) return false;
+      enterLive(current);
+      return true;
     }
+
+    if (!forceAgenda && tryEnterLive()) return;
+
+    setPageMode(false);
+    showAgenda(concerts);
+    if (forceAgenda) return;
+
+    // Switch even when the agenda was opened before the concert. Once a stream is
+    // open, never reset or remove its iframe on a timer: actual end time is unknown.
+    const refresh = () => {
+      if (!tryEnterLive()) return;
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+    const timer = setInterval(refresh, 15000);
+    document.addEventListener('visibilitychange', refresh);
   })();
 </script>
 </body>

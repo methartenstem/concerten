@@ -1,0 +1,268 @@
+/* Concertagenda 2.0: layout overrides using the existing brand tokens.
+   Loaded after the original stylesheet; no external dependencies. */
+body {
+  --content-max: 1120px;
+  --ui-radius: 12px;
+  --ui-shadow: 0 7px 22px rgba(20, 32, 51, 0.07);
+  font-size: 1rem;
+}
+
+header {
+  padding: clamp(1.15rem, 3vw, 2rem) 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: .75rem;
+  border-radius: var(--ui-radius);
+  background: rgba(255,255,255,.92);
+}
+header::after { display: none; }
+.brand-lockup { min-width: 0; }
+.brand-lockup .subtitle { margin-bottom: .35rem; font-size: .73rem; }
+.brand-name {
+  color: var(--ink);
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+.header-page { margin-top: 1.1rem; }
+.header-page h1 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.2;
+  color: var(--brand-deep);
+}
+.header-intro { margin-top: .35rem; color: var(--ink-soft); font-size: .94rem; }
+.header-agenda-link { display: none; }
+main { padding: .5rem 1rem 2rem; }
+
+/* Shared actions: readable text, consistent focus and touch targets. */
+.btn, .program-viewer-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border-radius: 8px;
+  font: 700 .88rem/1.35 'Manrope', sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  margin-top: 0;
+}
+.btn-brand { background: var(--brand-deep); border: 1px solid var(--brand-deep); color: #fff; }
+.btn-brand:hover { background: var(--brand); }
+.btn-outline { background: #fff; }
+.btn:hover, .program-viewer-actions a:hover { transform: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* Agenda: one featured concert and compact cards below it. */
+.section-heading { font-size: clamp(1.35rem, 3vw, 1.65rem); }
+.agenda-note { color: var(--ink-soft); font-size: .85rem; }
+.agenda-list { gap: .85rem; }
+.agenda-item {
+  grid-template-columns: 78px minmax(0, 1fr) minmax(145px, 180px);
+  grid-template-areas: 'date info links';
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow);
+}
+.agenda-item.has-flyer {
+  grid-template-columns: 78px minmax(0, 1fr) 78px minmax(145px, 180px);
+  grid-template-areas: 'date info flyer links';
+}
+.agenda-item .agenda-date { grid-area: date; padding: .7rem .35rem; }
+.agenda-item .agenda-info { grid-area: info; min-width: 0; }
+.agenda-item .agenda-flyer-thumb { grid-area: flyer; }
+.agenda-item .agenda-links { grid-area: links; min-width: 0; width: 100%; }
+.agenda-info h3 { font-size: 1.22rem; overflow-wrap: anywhere; }
+.agenda-info .meta { font-size: .9rem; color: var(--ink-soft); gap: .25rem .7rem; }
+.agenda-info .meta span + span::before { content: '·'; margin-right: .7rem; color: var(--brand); }
+.agenda-date .month-name { font-size: .72rem; letter-spacing: .06em; }
+.agenda-flyer-thumb {
+  width: 100%; height: auto; min-height: 74px;
+  padding: 5px;
+  display: flex; flex-direction: column; align-items: center; gap: .2rem;
+  color: var(--brand-deep); background: var(--surface-alt);
+  font: 700 .7rem/1.3 'Manrope', sans-serif;
+  text-align: center;
+}
+.agenda-flyer-thumb img { display: block; width: 100%; height: auto; max-height: 85px; object-fit: contain; }
+.agenda-flyer-thumb:hover { transform: none; border-color: var(--brand); }
+.featured-concert {
+  grid-template-columns: 86px minmax(0, 1fr);
+  grid-template-areas: 'date info' 'date links';
+  align-items: start;
+  border-top: 4px solid var(--brand);
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  gap: 1rem 1.25rem;
+}
+.featured-concert.has-flyer {
+  grid-template-columns: 86px minmax(0, 1fr) 160px;
+  grid-template-areas: 'date info flyer' 'date links flyer';
+}
+.featured-concert .agenda-date { background: #eef7f5; border-color: #b8d7d1; color: var(--brand-deep); }
+.featured-concert .day-num { font-size: 2.35rem; }
+.featured-concert .agenda-info h3 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.18; }
+.featured-concert .meta { margin-top: .75rem; font-size: .95rem; }
+.featured-concert .agenda-flyer-thumb { padding: 7px; }
+.featured-concert .agenda-flyer-thumb img { max-height: 225px; }
+.featured-label {
+  font-size: .76rem; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--brand-deep); margin-bottom: .45rem;
+}
+.stream-notice { display: inline-block; margin-top: .6rem; color: var(--brand-deep); font-size: .87rem; font-weight: 700; }
+.stream-available { text-decoration: underline; text-underline-offset: .15em; }
+.other-concerts-heading {
+  font: 700 1.25rem/1.3 'Fraunces', serif;
+  color: var(--ink); margin: .7rem 0 0;
+}
+.calendar-menu { width: 100%; }
+.calendar-menu > summary { width: 100%; list-style: none; gap: .6rem; justify-content: space-between; }
+.calendar-menu > summary::-webkit-details-marker { display: none; }
+.calendar-menu > summary::after { content: '▾'; color: var(--brand-deep); }
+.calendar-menu[open] > summary::after { transform: rotate(180deg); }
+.calendar-options { display: grid; gap: .4rem; margin-top: .45rem; }
+.calendar-options p { color: var(--ink-soft); font-size: .75rem; line-height: 1.5; }
+.featured-concert .agenda-links { align-items: flex-start; }
+.featured-concert .calendar-menu { width: min(100%, 250px); }
+
+/* Broadcast page: no change of iframe source when the program is opened or resized. */
+body.live-mode header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  text-align: left; padding: .75rem 1.05rem;
+}
+.live-mode .brand-name { font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
+.live-mode .brand-lockup .subtitle { font-size: .67rem; }
+.live-mode .header-page { margin: 0; text-align: right; }
+.live-mode .header-page h1 { font-size: .95rem; font-family: 'Manrope', sans-serif; font-weight: 700; }
+.live-mode .header-intro { display: none; }
+.live-mode .header-agenda-link {
+  color: var(--brand-deep); display: inline-flex; align-items: center;
+  min-height: 44px; font-size: .85rem; font-weight: 700; text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.concert-banner { border-radius: var(--ui-radius); margin-bottom: .75rem; padding: 1rem 1.15rem; align-items: center; }
+.concert-banner-copy { min-width: 0; }
+.broadcast-label { color: #e3f3ef; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 800; margin-bottom: .35rem; }
+.concert-banner h2 { font-size: clamp(1.2rem, 2.5vw, 1.65rem); line-height: 1.25; }
+.concert-banner .time-badge { font-size: .8rem; letter-spacing: normal; border-radius: 7px; text-align: right; flex-shrink: 0; }
+.live-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1rem; }
+.live-main, .program-viewer { min-width: 0; }
+.live-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.stream-wrapper, .stream-link-panel {
+  border: 1px solid var(--line); border-radius: var(--ui-radius); overflow: hidden;
+  box-shadow: var(--ui-shadow);
+}
+.stream-fallback { text-align: right; font-size: .85rem; }
+.stream-fallback[hidden], .collecte-qr-details[hidden] { display: none; }
+.stream-fallback a { color: var(--brand-deep); display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .15em; }
+.stream-link-panel { padding: 1.5rem; }
+.stream-link-panel p { margin-bottom: 1rem; }
+.action-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+  border: none; border-radius: 0; background: transparent; box-shadow: none;
+  overflow: visible; margin: 0;
+}
+.action-cards .action-card, .action-cards .action-card:first-child {
+  border: 1px solid var(--line); border-radius: var(--ui-radius);
+  box-shadow: var(--ui-shadow); padding: 1.05rem; gap: .55rem;
+}
+.action-cards .action-card:hover { background: var(--surface); transform: none; }
+.action-card h3 { font-size: 1.18rem; }
+.action-card p { color: var(--ink-soft); font-size: .88rem; max-width: none; }
+.action-card .btn { max-width: 100%; }
+.collecte-options { gap: .65rem; }
+.collecte-option {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'text qr' 'cta qr';
+  align-items: center; padding: .7rem; text-align: left;
+}
+.collecte-beneficiary { min-height: 0; font-size: .85rem; text-align: left; }
+.collecte-qr-details { grid-area: qr; text-align: center; align-self: center; }
+.collecte-qr-details summary { font-size: .8rem; font-weight: 700; color: var(--brand-deep); cursor: pointer; min-height: 44px; padding: .7rem .15rem; }
+.collecte-qr-details .collecte-qr { margin: 0 auto; }
+.collecte-option .btn { width: 100%; }
+.program-viewer { margin-top: 0; box-shadow: var(--ui-shadow); border-radius: var(--ui-radius); }
+.program-viewer-head { flex-wrap: wrap; padding: .75rem; }
+.program-viewer-head h3 { font-size: 1.12rem; }
+.program-viewer-actions { gap: .4rem; justify-content: flex-start; }
+.program-viewer-actions a, .program-viewer-actions .btn { font-size: .8rem; padding: .45rem .65rem; }
+.program-viewer iframe { display: block; height: min(72vh, 820px); }
+#program-layout-toggle { display: none; }
+.agenda-compact-title, .agenda-compact-location { white-space: normal; overflow-wrap: anywhere; }
+.agenda-compact-item { font-size: .87rem; }
+
+@media (min-width: 1100px) {
+  body.live-mode.program-open { --content-max: 1440px; }
+  .program-open .live-layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .program-open.program-focus .live-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .program-open .program-viewer iframe { height: min(70vh, 820px); height: clamp(320px, calc(100dvh - 230px), 820px); }
+  .program-open #program-layout-toggle { display: inline-flex; }
+  /* Narrower player column: avoid squeezing the donation and program actions. */
+  .program-open .action-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .agenda-item { grid-template-columns: 74px minmax(0, 1fr); grid-template-areas: 'date info' 'links links'; }
+  .agenda-item.has-flyer { grid-template-columns: 74px minmax(0, 1fr) 74px; grid-template-areas: 'date info flyer' 'links links links'; }
+  .featured-concert { grid-template-columns: 78px minmax(0, 1fr); grid-template-areas: 'date info' 'links links'; }
+  .featured-concert.has-flyer { grid-template-columns: 78px minmax(0, 1fr) 130px; grid-template-areas: 'date info flyer' 'links links links'; }
+  .agenda-links { align-items: flex-start; }
+  .calendar-menu { width: min(100%, 250px); }
+}
+
+@media (max-width: 760px) {
+  header { width: calc(100% - 1.5rem); margin-top: .75rem; }
+  main { padding: .25rem .75rem 1.5rem; }
+  .header-intro { font-size: .88rem; }
+  .agenda-item { padding: .9rem; gap: .75rem; grid-template-columns: 64px minmax(0, 1fr); }
+  .agenda-item.has-flyer { grid-template-columns: 64px minmax(0, 1fr) 65px; }
+  .featured-concert { padding: 1rem; grid-template-columns: 64px minmax(0, 1fr); }
+  .featured-concert.has-flyer { grid-template-columns: 64px minmax(0, 1fr) 90px; }
+  .featured-concert .day-num { font-size: 2rem; }
+  .agenda-info .meta { flex-direction: column; }
+  .agenda-info .meta span + span::before { content: none; }
+  .agenda-links, .featured-concert .agenda-links { flex-direction: column; align-items: stretch; }
+  .calendar-menu, .featured-concert .calendar-menu { width: 100%; }
+  .live-mode header { padding: .7rem .85rem; }
+  .live-mode .header-page h1 { font-size: .8rem; }
+  .live-mode .header-agenda-link { font-size: .77rem; }
+  .concert-banner { flex-direction: column; align-items: flex-start; gap: .55rem; padding: .95rem; }
+  .concert-banner .time-badge { margin: 0; text-align: left; font-size: .8rem; }
+  .stream-fallback { text-align: left; }
+  .action-cards { grid-template-columns: minmax(0, 1fr); }
+  .action-cards .action-card:first-child { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .action-card { align-items: stretch; }
+  .collecte-option { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'cta' 'qr'; text-align: left; }
+  .collecte-qr-details summary { text-align: left; }
+  .collecte-qr-details .collecte-qr { margin: 0 auto; }
+  .program-viewer-head { gap: .5rem; }
+}
+
+@media (max-width: 420px) {
+  .agenda-item, .featured-concert { grid-template-columns: 57px minmax(0, 1fr); }
+  .agenda-item.has-flyer, .featured-concert.has-flyer {
+    grid-template-columns: 57px minmax(0, 1fr);
+    grid-template-areas: 'date info' 'flyer info' 'links links';
+  }
+  .agenda-flyer-thumb, .featured-concert .agenda-flyer-thumb { padding: 3px; }
+  .agenda-flyer-thumb img, .featured-concert .agenda-flyer-thumb img { max-height: 95px; }
+  .agenda-date .day-num { font-size: 1.65rem; }
+  .agenda-date .month-name { font-size: .65rem; }
+  .featured-label { font-size: .7rem; }
+  .featured-concert .agenda-info h3 { font-size: 1.4rem; }
+  .live-mode header { gap: .65rem; }
+  .live-mode .brand-lockup .subtitle { font-size: .59rem; letter-spacing: .08em; }
+  .live-mode .brand-name { font-size: 1.28rem; }
+  .live-mode .header-agenda-link { font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #live-section, #agenda-section, .flyer-modal { animation: none; }
+  .btn, .agenda-item, .agenda-flyer-thumb, .action-card { transition: none; }
+}
